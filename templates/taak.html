@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ taak.titel }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header><a href="/" class="logo">📅 Mijn planner</a></header>
+    <main>
+        <h1>{{ taak.titel }}</h1>
+        {% if taak.te_laat %}<p class="melding">⚠️ De deadline is voorbij en deze taak is nog niet klaar!</p>{% endif %}
+        <p>Vak: {% if taak.vak %}<a href="/vakken/{{ taak.vak.id }}">{{ taak.vak.naam }}</a> (docent: {{ taak.vak.docent }}){% else %}Onbekend vak{% endif %}</p>
+        <p>Deadline: {{ taak.deadline }}</p>
+        <p>Status: {% if taak.klaar %}✅ Klaar{% elif taak.te_laat %}⚠️ Te laat{% else %}⏳ Bezig{% endif %}</p>
+        <p><a href="/">← Terug naar het overzicht</a></p>
+    </main>
+</body>
+</html>

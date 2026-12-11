@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ vak.naam }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header><a href="/" class="logo">📅 Mijn planner</a></header>
+    <main>
+        <h1>{{ vak.naam }}</h1>
+        <p>Docent: {{ vak.docent }}</p>
+        <table>
+            <tr><th>Deadline</th><th>Taak</th><th>Status</th></tr>
+            {% for taak in taken %}
+            <tr class="{% if taak.te_laat %}te-laat{% elif taak.klaar %}klaar{% endif %}">
+                <td>{{ taak.deadline }}</td>
+                <td><a href="/taken/{{ taak.id }}">{{ taak.titel }}</a></td>
+                <td>{% if taak.klaar %}✅ Klaar{% elif taak.te_laat %}⚠️ Te laat{% else %}⏳ Bezig{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <p><a href="/">← Terug naar het overzicht</a></p>
+    </main>
+</body>
+</html>
